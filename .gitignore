@@ -1,0 +1,25 @@
+# Virtual environment
+venv/
+env/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Flask instance data (contains local SQLite DB)
+instance/
+*.db
+
+# Environment variables
+.env
+
+# Pytest
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
