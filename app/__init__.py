@@ -8,6 +8,10 @@ def create_app():
     app.config.from_object("config.Config")
     db.init_app(app)
 
+    # Импортируем модели здесь, чтобы избежать циклических импортов
+    with app.app_context():
+        from app import models
+
     @app.route("/")
     def index():
         return render_template("index.html")
