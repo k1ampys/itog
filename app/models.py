@@ -1,7 +1,6 @@
 from datetime import datetime
 from app import db
 
-# Таблица связи "многие-ко-многим" для участников проектов (если понадобится)
 project_members = db.Table('project_members',
                            db.Column('user_id', db.Integer, db.ForeignKey('user.id'), primary_key=True),
                            db.Column('project_id', db.Integer, db.ForeignKey('project.id'), primary_key=True)
@@ -12,9 +11,8 @@ class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
     password_hash = db.Column(db.String(128), nullable=False)
-    role = db.Column(db.String(20), nullable=False, default='worker')  # 'admin', 'manager', 'worker'
+    role = db.Column(db.String(20), nullable=False, default='worker')
 
-    # Связи
     tasks = db.relationship('Task', backref='assignee', lazy=True)
 
     def __repr__(self):
@@ -27,7 +25,6 @@ class Project(db.Model):
     description = db.Column(db.Text, nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
-    # Связи
     manager_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
     tasks = db.relationship('Task', backref='project', lazy=True, cascade="all, delete-orphan")
 
@@ -43,7 +40,6 @@ class Task(db.Model):
     deadline = db.Column(db.DateTime, nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
-    # Внешние ключи
     project_id = db.Column(db.Integer, db.ForeignKey('project.id'), nullable=False)
     assignee_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=True)
 

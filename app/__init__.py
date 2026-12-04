@@ -8,9 +8,13 @@ def create_app():
     app.config.from_object("config.Config")
     db.init_app(app)
 
-    # Импортируем модели здесь, чтобы избежать циклических импортов
     with app.app_context():
         from app import models
+
+    from app.routes.auth import auth_bp
+    from app.routes.tasks import tasks_bp
+    app.register_blueprint(auth_bp, url_prefix='/api/auth')
+    app.register_blueprint(tasks_bp, url_prefix='/api')
 
     @app.route("/")
     def index():

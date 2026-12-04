@@ -2,17 +2,29 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRM · Управление задачами</title>
+    <title>CRM Канбан</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <main class="card">
-        <h1>CRM · Управление задачами</h1>
-        <p class="subtitle">Система управления проектами и задачами</p>
-        <span class="status-dot"></span>
-        <span class="status-text">Сервер работает</span>
-    </main>
+    <header>
+        <h1>CRM · Мои задачи</h1>
+        <button id="ai-btn">✨ ИИ-Совет</button>
+    </header>
+
+    <div class="board">
+        <div class="column" data-status="todo">
+            <h2>Todo</h2>
+            <div class="task-list" id="todo-list"></div>
+        </div>
+        <div class="column" data-status="in_progress">
+            <h2>In Progress</h2>
+            <div class="task-list" id="in_progress-list"></div>
+        </div>
+        <div class="column" data-status="done">
+            <h2>Done</h2>
+            <div class="task-list" id="done-list"></div>
+        </div>
+    </div>
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>

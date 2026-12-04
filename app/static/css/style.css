@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -5,44 +7,160 @@
 }
 
 body {
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f3e7f9 0%, #fce4ec 50%, #ede7f6 100%);
+    color: #4a3b5c;
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-    background: linear-gradient(135deg, #e8d0f0 0%, #f5d8e8 50%, #e6d4f5 100%);
-    color: #5a4a6a;
-    padding: 24px;
+    padding: 20px 40px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(200, 160, 220, 0.3);
+    box-shadow: 0 4px 15px rgba(160, 120, 190, 0.05);
+}
+
+header h1 {
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: #7a5a9a;
+    letter-spacing: 0.5px;
+}
+
+#ai-btn {
+    background: linear-gradient(135deg, #b48fd8, #d89fbe);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(180, 143, 216, 0.3);
+}
+
+#ai-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(180, 143, 216, 0.5);
+}
+
+.board {
+    display: flex;
+    gap: 24px;
+    padding: 40px;
+    flex: 1;
+    overflow-x: auto;
+    align-items: flex-start;
+}
+
+.column {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(8px);
+    border-radius: 16px;
+    padding: 20px;
+    width: 320px;
+    min-width: 320px;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(160, 120, 190, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    transition: background 0.3s ease;
+}
+
+.column h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #8a76a2;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.task-list {
+    flex: 1;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: background 0.2s ease, border 0.2s ease;
+    border-radius: 12px;
+}
+
+.task-list.drag-over {
+    background: rgba(200, 160, 220, 0.15);
+    border: 2px dashed #b48fd8;
+    padding: 8px;
+}
+
+.task-card {
+    background: #ffffff;
+    padding: 16px;
+    border-radius: 12px;
+    cursor: grab;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-left: 4px solid #b48fd8;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(160, 120, 190, 0.2);
+}
+
+.task-card:active {
+    cursor: grabbing;
+    transform: scale(0.98);
+}
+
+.task-card h3 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #4a3b5c;
+    margin-bottom: 8px;
+}
+
+.task-card p {
+    font-size: 0.8rem;
+    color: #8a76a2;
+    line-height: 1.4;
+}
+
+.task-card .deadline {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.75rem;
+    background: #fce4ec;
+    color: #c2185b;
+    padding: 4px 8px;
+    border-radius: 6px;
 }
 
 .card {
-    width: 100%;
-    max-width: 520px;
     background: rgba(255, 255, 255, 0.78);
     backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
     border-radius: 20px;
     padding: 56px 40px;
     text-align: center;
-    box-shadow: 0 20px 50px rgba(160, 120, 190, 0.25),
-                0 4px 14px rgba(200, 160, 220, 0.15);
+    box-shadow: 0 20px 50px rgba(160, 120, 190, 0.25);
     border: 1px solid rgba(255, 255, 255, 0.6);
-}
-
-h1 {
-    font-size: 2.1rem;
-    font-weight: 300;
-    letter-spacing: 0.5px;
-    color: #7a5a9a;
-    margin-bottom: 12px;
+    margin: auto;
+    max-width: 520px;
 }
 
 .subtitle {
     font-size: 1rem;
-    font-weight: 300;
     color: #9a88ae;
     margin-bottom: 36px;
-    letter-spacing: 0.3px;
 }
 
 .status-dot {
@@ -52,7 +170,6 @@ h1 {
     background: #b48fd8;
     border-radius: 50%;
     margin-right: 8px;
-    vertical-align: middle;
     box-shadow: 0 0 0 4px rgba(180, 143, 216, 0.2);
     animation: pulse 2s ease-in-out infinite;
 }
@@ -60,7 +177,6 @@ h1 {
 .status-text {
     font-size: 0.95rem;
     color: #8a76a2;
-    vertical-align: middle;
     font-weight: 300;
 }
 
